@@ -29,11 +29,14 @@ form?.addEventListener('submit', async (e) => {
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   try {
-    const res = await fetch('/', {
+    const send = (url) => fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams(new FormData(form)).toString(),
     });
+    let res = await send('/api/contact');
+    // Resend unavailable: keep the message in Netlify Forms instead of losing it
+    if (res.status >= 500) res = await send('/');
     if (!res.ok) throw new Error(`Form error ${res.status}`);
     form.reset();
     showToast('Thanks! We’ll get back to you shortly.');

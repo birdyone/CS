@@ -234,8 +234,9 @@ policies: required</code></pre>
       <h2>Let’s build something great</h2>
       <p>Tell us a bit about your goals. We’ll reply within one business day.</p>
     </header>
-    <form class="form" name="contact" method="post" data-netlify="true">
+    <form class="form" name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field">
       <input type="hidden" name="form-name" value="contact">
+      <p hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
       <div class="form__row">
         <label>Full name<input name="name" type="text" placeholder="Ada Lovelace" required/></label>
         <label>Email<input name="email" type="email" placeholder="you@company.com" required/></label>
