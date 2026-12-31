@@ -178,7 +178,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); box-sh
 .fine { color: var(--muted); font-size: 14px; }
 
 /* Footer */
-.footer { padding: 40px 20px; border-top: 1px solid rgba(15, 23, 42, .08); background: #fff; }
+.footer { padding: 40px 20px 84px; border-top: 1px solid rgba(15, 23, 42, .08); background: #fff; }
 .footer__cols { display:grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; }
 .footer h4 { margin: 0 0 8px; }
 .footer p, .footer a, .footer li { color: var(--muted); }
@@ -189,7 +189,7 @@ input:focus, select:focus, textarea:focus { border-color: var(--primary); box-sh
 
 /* Toast */
 .toast {
-  position: fixed; inset: auto 20px 20px auto;
+  position: fixed; inset: auto 20px 84px auto; z-index: 50;
   background: #fff;
   border: 1px solid rgba(15, 23, 42, .12);
   border-radius: var(--radius);
